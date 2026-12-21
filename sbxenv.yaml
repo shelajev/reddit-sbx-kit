@@ -1,10 +1,10 @@
 schemaVersion: "1"
-name: reddit-old
+name: reddit-shared
 agent: codex
 kits:
   - source: docker.io/olegselajev241/sbx-chromium-display:2.2.5
     args:
-      automation: "off"
+      automation: agent
   - ./reddit
 sandboxOptions:
   display: true

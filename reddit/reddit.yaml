@@ -2,6 +2,7 @@
 schemaVersion: "3"
 kind: mixin
 displayName: Reddit
+sourceUrl: https://github.com/shelajev/reddit-sbx-kit
 description: Access Old Reddit and the current Reddit site in sandbox Chromium.
 licenses: [Apache-2.0]
 version: "0.1.0"
