@@ -3,9 +3,9 @@ schemaVersion: "3"
 kind: mixin
 displayName: Reddit
 sourceUrl: https://github.com/shelajev/reddit-sbx-kit
-description: Access Old Reddit and the current Reddit site in sandbox Chromium.
+description: This sandbox is set up for Reddit in Chromium. For communities and posts, check the browser first if automation is enabled.
 licenses: [Apache-2.0]
-version: "0.1.0"
+version: "0.1.1"
 requires:
   - chromium
 capabilities:
@@ -27,3 +27,6 @@ capabilities:
           - preview.redd.it:443
           - external-preview.redd.it:443
           - emoji.redditmedia.com:443
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      contentFile: ./context.md
