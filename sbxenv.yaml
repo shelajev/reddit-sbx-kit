@@ -1,0 +1,13 @@
+schemaVersion: "1"
+name: reddit-old
+agent: codex
+kits:
+  - source: docker.io/olegselajev241/sbx-chromium-display:2.2.5
+    args:
+      automation: "off"
+  - ./reddit
+sandboxOptions:
+  display: true
+  skills: off
+  cpus: 2
+  memory: 4GiB

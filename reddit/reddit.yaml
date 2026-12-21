@@ -1,0 +1,28 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Reddit
+description: Access Old Reddit and the current Reddit site in sandbox Chromium.
+licenses: [Apache-2.0]
+version: "0.1.0"
+requires:
+  - chromium
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          # Classic layout, current site and sign-in.
+          - old.reddit.com:443
+          - www.reddit.com:443
+          - reddit.com:443
+          - accounts.reddit.com:443
+          - www.redditstatic.com:443
+          # Reddit-hosted styles, thumbnails and images.
+          - a.thumbs.redditmedia.com:443
+          - b.thumbs.redditmedia.com:443
+          - styles.redditmedia.com:443
+          - i.redd.it:443
+          - preview.redd.it:443
+          - external-preview.redd.it:443
+          - emoji.redditmedia.com:443

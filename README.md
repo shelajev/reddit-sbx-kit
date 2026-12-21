@@ -1,0 +1,40 @@
+# Reddit in Docker Sandboxes
+
+Open https://old.reddit.com/ in sandbox Chromium for the compact layout. For a particular community, use a URL like https://old.reddit.com/r/docker/. You can switch between Old Reddit and https://www.reddit.com/ in the same profile without changing your account preferences.
+
+## Start a sandbox
+
+With Docker Sandboxes and Display support, run one of these commands from this checkout.
+
+**Reddit sign-in or public browsing**
+
+```sh
+sbx env run .
+```
+
+**Continue with Google**
+
+```sh
+sbx env run . google.yaml
+```
+
+For Google, open https://www.reddit.com/login/ in sandbox Chromium and choose **Continue with Google** with the account linked to Reddit. After signing in, open https://old.reddit.com/ in the same window. If the classic site is unavailable, use https://www.reddit.com/.
+
+Repeat the same command to return to the same sandbox. The two examples use separate profiles. A saved session can expire.
+
+## What the kit adds
+
+The [Reddit kit](reddit/reddit.yaml) adds HTTPS access to specific Reddit hosts for the two layouts, sign-in, styles and images. The [Google overlay](google.yaml) adds the Google sign-in kit. Neither removes existing network permissions. All sandbox processes share network access.
+
+The examples use manual browsing. The Chromium kit controls the browsing mode. The agent still has shell access to the profile. See [Reddit’s Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) for approval requirements for automation.
+
+## Check connectivity
+
+In a second terminal on your computer, use the commands below for the Google example. For the base example, replace `reddit-old-google` with `reddit-old`.
+
+```sh
+sbx policy check network --sandbox reddit-old-google old.reddit.com:443
+sbx policy log reddit-old-google --type network
+```
+
+A policy allow decision means the sandbox permits the connection. Reddit can still reject the request.

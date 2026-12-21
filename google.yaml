@@ -1,0 +1,4 @@
+schemaVersion: "1"
+name: reddit-old-google
+kits:
+  - docker.io/olegselajev241/sbx-google-signin:0.2.3
