@@ -26,7 +26,18 @@ Repeat the same command to return to the same sandbox. The two examples use sepa
 
 The [Reddit kit](reddit/reddit.yaml) adds HTTPS access to specific Reddit hosts for the two layouts, sign-in, styles and images. The [Google overlay](google.yaml) adds the Google sign-in kit. Neither removes existing network permissions. All sandbox processes share network access.
 
-The examples use manual browsing. The Chromium kit controls the browsing mode. The agent still has shell access to the profile. See [Reddit’s Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) for approval requirements for automation.
+The two examples above use manual browsing. The agent still has shell access to the profile. See [Reddit’s Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) for approval requirements for automation.
+
+## Test with advanced automation
+
+The advanced overlay gives the agent DevTools access to a separate Chromium profile with a detachable window. Run these commands from this checkout to show the window for sign-in and attach to Codex.
+
+```sh
+sbx env run --detach . google.yaml advanced.yaml
+sbx exec reddit-old-google-advanced sbx-chrome automation
+sbx exec reddit-old-google-advanced sbx-chrome show
+sbx run --name reddit-old-google-advanced
+```
 
 ## Check connectivity
 

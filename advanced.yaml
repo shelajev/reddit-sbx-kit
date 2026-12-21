@@ -1,0 +1,6 @@
+schemaVersion: "1"
+name: reddit-old-google-advanced
+kits:
+  - source: docker.io/olegselajev241/sbx-chromium-display:2.2.5
+    args:
+      automation: advanced
