@@ -1,7 +1,6 @@
 name: Build and release reddit
 
 on:
-  pull_request:
   push:
     branches: [main]
     tags: ['v*']
